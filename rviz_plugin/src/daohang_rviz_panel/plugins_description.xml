@@ -1,0 +1,18 @@
+<library path="daohang_rviz_panel">
+  <class name="daohang_rviz_panel/MissionPanel"
+         type="daohang_rviz_panel::MissionPanel"
+         base_class_type="rviz_common::Panel">
+    <description>
+      机舱点云导航任务控制面板：航点增删、路径 1/2/3 存取、任务启停、当前坐标显示。
+      与 mission_manager 节点通过 /mission/command 话题通信。
+    </description>
+  </class>
+  <class name="daohang_rviz_panel/ObstacleBoxTool"
+         type="daohang_rviz_panel::ObstacleBoxTool"
+         base_class_type="rviz_common::Tool">
+    <description>
+      框选投放虚拟障碍：在地图上按住左键拖出矩形，松开即投放。
+      用于测试动态避障（障碍挂在模拟激光上，机器人需"看得见"才知道）。
+    </description>
+  </class>
+</library>

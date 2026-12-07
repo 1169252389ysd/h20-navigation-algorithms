@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(b2w_localization)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/localization_health_node.py scripts/tf_body_odom_publisher.py scripts/sport_odom_to_tf.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/localization_health.py scripts/tf_body_odom_math.py scripts/nav_time_rebase_math.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

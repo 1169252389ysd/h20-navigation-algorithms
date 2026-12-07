@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!-- b2w_custom_nav_ws/src/b2w_description/urdf/b2w.urdf.xacro -->
+<robot name="b2w" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Base link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.6 0.3 0.2"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.6 0.3 0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="50.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <!-- LiDAR link: frame_id 实测为 rslidar (RoboSense RSHELIOS) -->
+  <link name="rslidar">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.07"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.07"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- LiDAR joint: 外参取自 rosbag TF (base_link -> rslidar), 机上另有三组
+       互相矛盾的标定值, 此为起始估计, MUST still be calibrated on-robot -->
+  <joint name="rslidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rslidar"/>
+    <origin xyz="0.338 0.0 0.331" rpy="0 0 0"/>
+  </joint>
+
+  <!-- IMU link: frame_id 实测为 dog_imu_link, 与 base_link 同原点 -->
+  <link name="dog_imu_link">
+    <visual>
+      <geometry>
+        <box size="0.02 0.02 0.02"/>
+      </geometry>
+      <material name="red">
+        <color rgba="1.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="dog_imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="dog_imu_link"/>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,22 @@
+# b2w_custom_nav_ws/src/b2w_pointcloud_utils/config/pointcloud_to_laserscan.yaml
+pointcloud_to_laserscan:
+  ros__parameters:
+    # 原厂 /rslidar_points_native 与重整后的 /points 都保留 frame_id=rslidar。
+    # 雷达后半圈被槽/显示屏遮挡；必须在雷达坐标裁成前方 180°，
+    # 不能先平移到 base_link 再按角度裁，否则后向点可能落进前向扇区。
+    # /scan 仍需 b2w_description 发布 base_link -> rslidar 静态 TF。
+    # 物理安装的 +X 朝向和真实遮挡边界尚待现场确认，本文件仍是候选配置。
+    target_frame: rslidar
+    transform_tolerance: 0.01
+    queue_size: 50         # Reliable reader buffer; scan age gate still rejects stale data
+    ground_relative_height: true
+    min_height_above_ground: 0.10  # User requested: height measured from fitted floor
+    min_height: -0.281     # 原 base_link 0.05m 减暂定雷达 z=0.331m
+    max_height: 1.469      # 原 base_link 1.8m 减暂定雷达 z=0.331m；高度仍待现场校准
+    angle_min: -1.570796327  # 雷达 +X 正前方左/右各 90°
+    angle_max: 1.570796327
+    angle_increment: 0.0087 # 0.5° resolution
+    scan_time: 0.1
+    range_min: 0.5       # 用户指定：导航扫描直接舍弃雷达 0.5m 内回波
+    range_max: 30.0
+    use_inf: true

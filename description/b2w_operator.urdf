@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Rigid display model only. Uses real base_link TF; does not publish TF or joint motion. -->
+<robot name="b2w_operator_display">
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.14"/><geometry><box size="0.78 0.38 0.24"/></geometry><material name="body"><color rgba="0.10 0.48 0.85 1"/></material></visual>
+    <visual><origin xyz="0.42 0 0.22"/><geometry><box size="0.16 0.32 0.12"/></geometry><material name="front"><color rgba="0.20 0.95 0.35 1"/></material></visual>
+    <visual><origin xyz="0.338 0 0.331"/><geometry><cylinder radius="0.055" length="0.08"/></geometry><material name="lidar"><color rgba="0.12 0.12 0.12 1"/></material></visual>
+    <visual><origin xyz="0.40 0.225 0.01" rpy="1.5707963 0 0"/><geometry><cylinder radius="0.13" length="0.10"/></geometry><material name="wheel"><color rgba="0.12 0.12 0.12 1"/></material></visual>
+    <visual><origin xyz="0.40 -0.225 0.01" rpy="1.5707963 0 0"/><geometry><cylinder radius="0.13" length="0.10"/></geometry><material name="wheel"/></visual>
+    <visual><origin xyz="-0.40 0.225 0.01" rpy="1.5707963 0 0"/><geometry><cylinder radius="0.13" length="0.10"/></geometry><material name="wheel"/></visual>
+    <visual><origin xyz="-0.40 -0.225 0.01" rpy="1.5707963 0 0"/><geometry><cylinder radius="0.13" length="0.10"/></geometry><material name="wheel"/></visual>
+  </link>
+</robot>

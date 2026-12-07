@@ -1,0 +1,6 @@
+{
+  "host": "robot.example.invalid",
+  "user": "robot",
+  "repo": "/opt/h20-navigation",
+  "map": "/srv/navigation/maps/site.yaml"
+}
